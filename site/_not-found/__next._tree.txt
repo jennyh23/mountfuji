@@ -1,0 +1,5 @@
+:HL["/mountfuji/_next/static/chunks/3krfgi18pw7z_.css","style"]
+:HL["/mountfuji/_next/static/chunks/2z0xroawx9oum.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"x9UdCfOH1C5rnTIP_RFm4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
