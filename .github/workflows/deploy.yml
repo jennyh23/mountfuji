@@ -3,6 +3,8 @@ name: Refresh and publish
 on:
   push:
     branches: [main]
+  # timer.yml starts this 30 minutes after each run. GitHub skips most scheduled
+  # runs, so the schedule is only here to restart the timer if it ever stops.
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
@@ -35,3 +37,16 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Runs even if publishing failed, so one bad update can't stop the next.
+  next:
+    needs: publish
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run timer.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

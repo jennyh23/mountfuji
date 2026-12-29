@@ -1,0 +1,24 @@
+name: Wait for next refresh
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+# One countdown at a time. A new one replaces the old one.
+concurrency:
+  group: timer
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    # The "half-hour" environment has a 30-minute wait timer (Settings > Environments).
+    # GitHub holds the job until it ends, without using a machine.
+    environment: half-hour
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
